@@ -20,24 +20,39 @@ public class GameManager : MonoBehaviour
 
     public bool isPlaying = false;
     public bool isPaused = false;
+    //event khi startgame
     public UnityEvent onPlay = new UnityEvent();
+    //event khi Gameover
     public UnityEvent onGameOver = new UnityEvent();
+    //event khi PauseGame
+    public UnityEvent onPauseGame = new UnityEvent();
+    //event khi ResumeGame
+    public UnityEvent onResumeGame = new UnityEvent();
+
+    //event khi restart
     public UnityEvent onRestart = new UnityEvent();
     public void StartGame()
     {
         isPlaying = true;
-        //StartSpawning();
-        DifficultyManager.Instance.SetSpeed();
+        // đặt tộc độ game bình thường 
+        Time.timeScale = 1f;
+        // tránh lỗi bị null khi tạo
+        if (DifficultyManager.Instance != null)
+        {
+            DifficultyManager.Instance.SetSpeed();
+        }
         if (ScoreManager.Instance != null)
         {
             ScoreManager.Instance.ResetScore();
         }
+        //thông báo cho script khác khi start
         onPlay?.Invoke();
     }
     private void Update()
     {
         if (isPlaying)
         {
+            // tránh lỗi bị null khi tạo
             if (DifficultyManager.Instance != null)
             {
                 DifficultyManager.Instance.UpdateSpeed();
@@ -54,8 +69,11 @@ public class GameManager : MonoBehaviour
             return;
         isPaused = true;
         isPlaying = false;
-        //StopSpawning();
         DifficultyManager.Instance.PauseSpeed();
+        // đặt tộc độ game bi đóng băng
+        Time.timeScale = 0f;
+        //thông báo cho script khác khi dừng
+        onPauseGame?.Invoke();
 
     }
 
@@ -66,21 +84,25 @@ public class GameManager : MonoBehaviour
         isPaused = false;
         isPlaying = true;
         DifficultyManager.Instance.ReturnSpeed();
-        //StartSpawning;
+        // trả tộc độ game về bình thường
+        Time.timeScale = 1f;
+        //thông báo cho script khác khi tiếp tục
+        onResumeGame?.Invoke();
     }
 
     public void GameOver()
     {
         if (!isPlaying && !isPaused)
             return;
-        //StopSpawning();
         isPlaying = false;
         isPaused = false;
         Time.timeScale = 1f;
         if (DifficultyManager.Instance != null)
         {
+            //speed = 0 khi GameOver
             DifficultyManager.Instance.CurrentSpeed = 0f;
         }
+        //thông báo cho script khác khi GameOVer
         onGameOver?.Invoke();
 
     }

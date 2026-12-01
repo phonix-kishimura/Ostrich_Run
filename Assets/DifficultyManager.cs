@@ -21,17 +21,19 @@ public class DifficultyManager : MonoBehaviour
     public float MaxSpeed = 14f;
     public float ElapsedTime = 0f;
     public float SaveSpeed = 0f;
-    
+    // đặt speed khi start
     public void SetSpeed()
     {
         CurrentSpeed = StartSpeed;
         ElapsedTime = 0f;
     }
+    //speed tăng theo thời gian
     public void UpdateSpeed()
     {
             ElapsedTime += Time.deltaTime;
             CurrentSpeed = Mathf.Min(StartSpeed + Acceleration * ElapsedTime, MaxSpeed);
     }
+    //speed khi dừng game
     public void PauseSpeed()
     {
         if (CurrentSpeed > 0f)
@@ -39,21 +41,22 @@ public class DifficultyManager : MonoBehaviour
             SaveSpeed = CurrentSpeed;
             CurrentSpeed = 0f;
         }
-        Time.timeScale = 0f;
     }
+    //trả speed khi tiếp tục
     public void ReturnSpeed()
     {
-        Time.timeScale = 1f;
         if (SaveSpeed > 0f)
         {
             CurrentSpeed = SaveSpeed;
             SaveSpeed = 0f;
         }
+        // đặt speed ban đầu nếu speed hiện tại âm
         else if (CurrentSpeed <= 0f)
         {
             CurrentSpeed = StartSpeed;
         }
     }
+    //giai đoạn game
     public void PhaseGame()
     {
 

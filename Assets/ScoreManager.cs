@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
 {
+    public static ScoreManager Instance { get; private set; }
     public void Awake()
     {
         if (Instance == null)
@@ -14,15 +15,16 @@ public class ScoreManager : MonoBehaviour
         if (Instance == this)
             Instance = null;
     }
-    public static ScoreManager Instance { get; set; }
+
     public float Distance { get;  set; }
 
     public float CurrentScore = 0f;
-
+    // Hiện thị điểm số
     public string PrettyScore()
     {
         return Mathf.FloorToInt(CurrentScore).ToString();
     }
+    //tính điểm
     public void UpdateScore()
     {
         Distance += DifficultyManager.Instance.CurrentSpeed * Time.deltaTime;
